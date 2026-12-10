@@ -55,9 +55,15 @@ class VetController {
 
 	private String addPaginationModel(int page, Page<Vet> paginated, Model model) {
 		List<Vet> listVets = paginated.getContent();
+		long totalItems = paginated.getTotalElements();
+		int firstItemNumber = totalItems == 0 ? 0 : paginated.getNumber() * paginated.getSize() + 1;
+		int lastItemNumber = firstItemNumber == 0 ? 0
+				: (int) Math.min(firstItemNumber + listVets.size() - 1, totalItems);
 		model.addAttribute("currentPage", page);
 		model.addAttribute("totalPages", paginated.getTotalPages());
-		model.addAttribute("totalItems", paginated.getTotalElements());
+		model.addAttribute("totalItems", totalItems);
+		model.addAttribute("firstItemNumber", firstItemNumber);
+		model.addAttribute("lastItemNumber", lastItemNumber);
 		model.addAttribute("listVets", listVets);
 		return "vets/vetList";
 	}

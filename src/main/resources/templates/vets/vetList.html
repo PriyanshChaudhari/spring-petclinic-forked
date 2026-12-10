@@ -6,6 +6,9 @@
 
   <h2 th:text="#{vets}">Veterinarians</h2>
 
+  <p class="pagination-summary"
+    th:text="${firstItemNumber + '-' + lastItemNumber + ' of ' + totalItems + ' veterinarians'}">1-5 of 5 veterinarians</p>
+
   <table id="vets" class="table table-striped">
     <thead>
       <tr>
