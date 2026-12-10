@@ -20,6 +20,7 @@ import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -65,7 +66,8 @@ class VetController {
 	private Page<Vet> findPaginated(int page) {
 		int pageSize = 5;
 		int safePage = Math.max(page, 1);
-		Pageable pageable = PageRequest.of(safePage - 1, pageSize);
+		Sort nameOrder = Sort.by(Sort.Order.asc("lastName"), Sort.Order.asc("firstName"));
+		Pageable pageable = PageRequest.of(safePage - 1, pageSize, nameOrder);
 		return vetRepository.findAll(pageable);
 	}
 
