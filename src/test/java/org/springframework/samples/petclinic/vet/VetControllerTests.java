@@ -87,6 +87,9 @@ class VetControllerTests {
 		mockMvc.perform(MockMvcRequestBuilders.get("/vets.html?page=1"))
 			.andExpect(status().isOk())
 			.andExpect(model().attributeExists("listVets"))
+			.andExpect(model().attribute("firstItemNumber", 1))
+			.andExpect(model().attribute("lastItemNumber", 2))
+			.andExpect(model().attribute("totalItems", 2L))
 			.andExpect(view().name("vets/vetList"));
 
 	}
